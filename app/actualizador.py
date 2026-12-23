@@ -8,6 +8,7 @@ Actualización automática con datos REALES de Open-Meteo (reanálisis ERA5).
 - Si todavía no hay datos reales, descarga todo desde INICIO.
 """
 import json
+import re
 import logging
 import os
 import threading
@@ -50,6 +51,13 @@ def _descargar(lat, lon, desde, hasta):
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 raise LimiteOpenMeteo("Open-Meteo: límite de peticiones alcanzado para esta IP")
+            if e.code == 400:
+                # Ej: "Parameter 'end_date' is out of allowed range from 1940-01-01 to 2026-12-18"
+                motivo = e.read().decode("utf-8", "replace")
+                fechas = re.findall(r"\d{4}-\d{2}-\d{2}", motivo)
+                if fechas and max(fechas) < hasta and max(fechas) >= desde:
+                    return _descargar(lat, lon, desde, max(fechas))
+                raise RuntimeError(f"Open-Meteo 400: {motivo[:200]}")
             if intento == 3:
                 raise
         except Exception:
