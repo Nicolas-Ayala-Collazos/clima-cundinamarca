@@ -1,5 +1,7 @@
 # API Clima Cundinamarca: provincias y Bogotá D.C.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Nicolas-Ayala-Collazos/clima-cundinamarca)
+
 API HTTP (FastAPI + SQLite) con datos de clima de **2026** para las **15 provincias de Cundinamarca y Bogotá D.C.**, a tres niveles de detalle:
 
 - **Cada 6 horas**: 00–06, 06–12, 12–18 y 18–24 h (lo que se guarda)
