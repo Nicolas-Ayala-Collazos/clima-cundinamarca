@@ -1,0 +1,555 @@
+{
+  "info": {
+    "name": "API Clima Cundinamarca (provincias + Bogotá)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "TODA la información",
+      "item": [
+        {
+          "name": "Todo cada 6 horas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/todo?nivel=6h",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "todo"
+              ],
+              "query": [
+                {
+                  "key": "nivel",
+                  "value": "6h"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todo por día",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/todo?nivel=diario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "todo"
+              ],
+              "query": [
+                {
+                  "key": "nivel",
+                  "value": "diario"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todo por mes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/todo?nivel=mensual",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "todo"
+              ],
+              "query": [
+                {
+                  "key": "nivel",
+                  "value": "mensual"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "General",
+      "item": [
+        {
+          "name": "Inicio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          }
+        },
+        {
+          "name": "Regiones (provincias + Bogotá)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/regiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "regiones"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cada 6 horas",
+      "item": [
+        {
+          "name": "Bogotá un día (4 periodos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/6h?region=Bogota&desde=2026-04-10&hasta=2026-04-10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "6h"
+              ],
+              "query": [
+                {
+                  "key": "region",
+                  "value": "Bogota"
+                },
+                {
+                  "key": "desde",
+                  "value": "2026-04-10"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-04-10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sabana Centro, solo de 12 a 18 h, marzo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/6h?region=Sabana Centro&hora=12&desde=2026-03-01&hasta=2026-03-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "6h"
+              ],
+              "query": [
+                {
+                  "key": "region",
+                  "value": "Sabana Centro"
+                },
+                {
+                  "key": "hora",
+                  "value": "12"
+                },
+                {
+                  "key": "desde",
+                  "value": "2026-03-01"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-03-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todas las regiones un día",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/6h?desde=2026-10-15&hasta=2026-10-15",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "6h"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-10-15"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-10-15"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registro por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Por día",
+      "item": [
+        {
+          "name": "Alto Magdalena, enero",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/diario?region=Alto Magdalena&desde=2026-01-01&hasta=2026-01-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "diario"
+              ],
+              "query": [
+                {
+                  "key": "region",
+                  "value": "Alto Magdalena"
+                },
+                {
+                  "key": "desde",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-01-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bogotá, todo el año",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/diario?region=Bogota&limit=366",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "diario"
+              ],
+              "query": [
+                {
+                  "key": "region",
+                  "value": "Bogota"
+                },
+                {
+                  "key": "limit",
+                  "value": "366"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todas las regiones un día",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/diario?desde=2026-12-01&hasta=2026-12-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "diario"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-12-01"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Por mes",
+      "item": [
+        {
+          "name": "Todas las regiones, 2026",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/mensual?anio=2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "mensual"
+              ],
+              "query": [
+                {
+                  "key": "anio",
+                  "value": "2026"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bogotá por mes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/mensual?region=Bogota",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "mensual"
+              ],
+              "query": [
+                {
+                  "key": "region",
+                  "value": "Bogota"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todas las regiones en abril",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/mensual?mes=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "mensual"
+              ],
+              "query": [
+                {
+                  "key": "mes",
+                  "value": "4"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resumen",
+      "item": [
+        {
+          "name": "Resumen anual Ubaté",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/region/Ubate/resumen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "region",
+                "Ubate",
+                "resumen"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resumen Sumapaz 1er semestre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/region/Sumapaz/resumen?desde=2026-01-01&hasta=2026-06-30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "region",
+                "Sumapaz",
+                "resumen"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-06-30"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carga (POST/DELETE)",
+      "item": [
+        {
+          "name": "Subir CSV",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/upload-csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "upload-csv"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear un periodo de 6 h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clima",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"region\": \"Tequendama\",\n  \"fecha\": \"2026-12-24\",\n  \"hora\": 12,\n  \"temperatura\": 24.1,\n  \"temperatura_max\": 27.3,\n  \"temperatura_min\": 21.0,\n  \"precipitacion_mm\": 2.5,\n  \"humedad_relativa\": 70,\n  \"velocidad_viento\": 6.2,\n  \"fuente\": \"Manual\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear lote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clima/lote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "lote"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"region\": \"Bogotá D.C.\",\n    \"fecha\": \"2026-12-24\",\n    \"hora\": 0,\n    \"temperatura\": 9.8,\n    \"precipitacion_mm\": 0\n  },\n  {\n    \"region\": \"Bogotá D.C.\",\n    \"fecha\": \"2026-12-24\",\n    \"hora\": 6,\n    \"temperatura\": 13.2,\n    \"precipitacion_mm\": 0.4\n  }\n]"
+            }
+          }
+        },
+        {
+          "name": "Borrar registro",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clima/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clima",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
