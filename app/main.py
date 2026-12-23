@@ -6,6 +6,7 @@ from typing import List, Literal, Optional
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field, ValidationError
 
+from .actualizador import estado as estado_actualizacion, iniciar_en_segundo_plano
 from .db import get_conn, guardar_observaciones, init_db, resolver_region
 
 app = FastAPI(
@@ -28,6 +29,7 @@ def startup() -> None:
         import sys
         sys.argv = [sys.argv[0]]
         generar()
+    iniciar_en_segundo_plano()  # trae datos reales nuevos de Open-Meteo cada día
 
 
 # ---------- Modelos ----------
@@ -126,6 +128,7 @@ def raiz():
         "mensaje": "API Clima Cundinamarca (provincias + Bogotá D.C.)",
         "docs": "/docs",
         "endpoints": {
+            "GET /estado": "Fecha de los datos reales y última actualización automática",
             "GET /clima/todo": "TODA la información (?nivel=6h|diario|mensual&region=)",
             "GET /regiones": "Provincias y Bogotá con cabecera, coordenadas y datos cargados",
             "GET /clima/6h": "Datos cada 6 horas (?region=&desde=&hasta=&hora=)",
@@ -137,6 +140,12 @@ def raiz():
             "DELETE /clima/{id}": "Borrar un registro",
         },
     }
+
+
+@app.get("/estado", tags=["General"])
+def ver_estado():
+    """Hasta qué fecha hay datos reales y cuándo fue la última actualización automática."""
+    return estado_actualizacion()
 
 
 @app.get("/regiones", tags=["Consulta"])

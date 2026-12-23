@@ -34,6 +34,7 @@ En los parámetros puedes escribir el nombre sin tildes ni mayúsculas, o el nom
 
 | Endpoint | Parámetros | Descripción |
 |---|---|---|
+| `GET /estado` | – | Hasta qué fecha hay datos reales y última actualización |
 | `GET /clima/todo` | `nivel (6h/diario/mensual), region` | **TODA la información en una sola petición** |
 | `GET /regiones` | – | Provincias y Bogotá: cabecera, coordenadas, altitud y datos cargados |
 | `GET /clima/6h` | `region, desde, hasta, hora (0/6/12/18), limit, offset` | Periodos de 6 h |
@@ -75,7 +76,22 @@ Necesita acceso a internet (`archive-api.open-meteo.com`). Open-Meteo publica co
 
 Para volver a generar los sintéticos: `rm data/clima.db && python -m scripts.generar_datos_sinteticos`.
 
-## 6. Publicar en internet (URL pública para Postman)
+## 6. Actualización automática con datos reales
+
+La API se mantiene al día sola (`app/actualizador.py`):
+
+- Al arrancar, y luego cada hora mientras está encendida, revisa si pasaron **24 h** desde la última actualización.
+  Si es así, descarga de Open-Meteo los días nuevos (y repasa los últimos 10, porque los valores recientes son provisionales).
+- Open-Meteo agrega **un día nuevo cada día con ~5 días de retraso**, así que actualizar más seguido no trae datos nuevos.
+- `GET /estado` muestra hasta qué fecha hay datos reales, cuándo fue la última actualización y cuál fue el resultado.
+- Si Open-Meteo falla (sin internet, límite de peticiones), la API sigue funcionando con lo que tiene y reintenta en la siguiente revisión.
+- Variables de entorno opcionales: `HORAS_ENTRE_ACTUALIZACIONES` (por defecto 24) y `ACTUALIZACION_AUTOMATICA=0` para desactivarla.
+
+En el plan gratis de Render, la API se duerme tras 15 min sin uso. **Al despertar revisa y se actualiza sola**, así que con cualquier
+petición diaria los datos quedan al día. La primera petición después de dormir puede mostrar los datos anteriores
+unos segundos, mientras termina la descarga.
+
+## 7. Publicar en internet (URL pública para Postman)
 
 El proyecto trae `render.yaml` para publicarlo gratis en [Render](https://render.com):
 
@@ -87,7 +103,7 @@ El proyecto trae `render.yaml` para publicarlo gratis en [Render](https://render
 Durante el build intenta descargar los **datos reales** de Open-Meteo. Si no puede, usa los sintéticos.
 El plan gratuito "se duerme" tras 15 min sin uso: la primera petición después de eso tarda ~1 min.
 
-## 7. Postman
+## 8. Postman
 
 Importa `postman/Clima_Cundinamarca.postman_collection.json` (Import → File). Las peticiones están organizadas en carpetas:
 General, Cada 6 horas, Por día, Por mes, Resumen y Carga. La variable `baseUrl` viene como `http://localhost:8000`.
